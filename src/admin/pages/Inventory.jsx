@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import BASE_URL from "../../config/api";
 
 export default function Inventory() {
   const [products, setProducts] = useState([]);
@@ -25,7 +26,7 @@ export default function Inventory() {
   /* ================== LOAD PRODUCTS ================== */
   const fetchProducts = async () => {
     try {
-      const res = await fetch("http://localhost:8080/products", {
+       const res = await fetch(`${BASE_URL}/products`, {
         headers: {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${token}`,
@@ -79,7 +80,7 @@ export default function Inventory() {
     const formData = new FormData();
     formData.append("file", file);
 
-    const res = await fetch("http://localhost:8080/products/upload", {
+    const res = await fetch(`${BASE_URL}/products/upload`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -127,7 +128,7 @@ export default function Inventory() {
       let res;
       if (editId) {
         // UPDATE
-        res = await fetch(`http://localhost:8080/products/${editId}`, {
+        res = await fetch(`${BASE_URL}/products/${editId}`, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
@@ -137,7 +138,7 @@ export default function Inventory() {
         });
       } else {
         // ADD
-        res = await fetch("http://localhost:8080/products/add", {
+       res = await fetch(`${BASE_URL}/products/add`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -184,7 +185,7 @@ export default function Inventory() {
     if (!window.confirm("Delete this product?")) return;
 
     try {
-      const res = await fetch(`http://localhost:8080/products/${id}`, {
+      const res = await fetch(`${BASE_URL}/products/${id}`, {
         method: "DELETE",
         headers: {
           "Authorization": `Bearer ${token}`,
